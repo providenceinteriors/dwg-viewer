@@ -18,12 +18,18 @@ export interface ParseWorkerError {
 
 let libredwgPromise: Promise<LibreDwg> | null = null;
 
+function getWasmBaseUrl(): string {
+  // In production, worker lives in `<base>/assets/dwgParser.worker-*.js` while `public/wasm/` is at `<base>/wasm/`
+  if (self.location.pathname.includes('/assets/')) {
+    return new URL('../wasm/', self.location.href).href;
+  }
+  // In Vite dev server, `public/wasm/` is served at `/wasm/`
+  return new URL('/wasm/', self.location.origin).href;
+}
+
 function getLibreDwg(): Promise<LibreDwg> {
   if (!libredwgPromise) {
-    const base = import.meta.env.BASE_URL.endsWith('/')
-      ? import.meta.env.BASE_URL
-      : `${import.meta.env.BASE_URL}/`;
-    libredwgPromise = LibreDwg.create(`${base}wasm/`);
+    libredwgPromise = LibreDwg.create(getWasmBaseUrl());
   }
   return libredwgPromise;
 }
