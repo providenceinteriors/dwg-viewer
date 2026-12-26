@@ -207,11 +207,36 @@ export function App() {
   const loadFile = useCallback(
     async (file: File) => {
       setErrorMsg(null);
+      const lowerName = file.name.toLowerCase();
+      if (!lowerName.endsWith('.dwg') && !lowerName.endsWith('.dxf')) {
+        setErrorMsg(`Unsupported file "${file.name}". Please upload a .dwg or .dxf file.`);
+        return;
+      }
+      if (file.size === 0) {
+        setErrorMsg(`"${file.name}" is empty (0 bytes).`);
+        return;
+      }
+      const maxBytes = 150 * 1024 * 1024;
+      if (file.size > maxBytes) {
+        setErrorMsg(
+          `"${file.name}" is ${(file.size / (1024 * 1024)).toFixed(1)} MB. Maximum supported size is 150 MB.`
+        );
+        return;
+      }
+
       setLoading(true);
       setLoadingMsg(`Parsing ${file.name} (${(file.size / (1024 * 1024)).toFixed(1)} MB)...`);
 
       try {
         const buffer = await file.arrayBuffer();
+        if (lowerName.endsWith('.dwg') && buffer.byteLength >= 6) {
+          const header = new TextDecoder('ascii').decode(buffer.slice(0, 6));
+          if (!header.startsWith('AC')) {
+            setErrorMsg(`Invalid DWG file: "${file.name}" does not have a valid AutoCAD DWG header.`);
+            setLoading(false);
+            return;
+          }
+        }
         if (workerRef.current) {
           workerRef.current.terminate();
         }
