@@ -23,7 +23,6 @@ import {
   Ruler,
   Scale,
   Search,
-  Sparkles,
   Sun,
   Trash2,
   X,
@@ -770,9 +769,7 @@ export function App() {
       <header className="flex flex-wrap items-center justify-between gap-2 px-3 py-2 bg-slate-900/95 backdrop-blur border-b border-slate-800/90 shrink-0 z-20">
         <div className="flex items-center gap-2.5">
           <div className="flex items-center gap-2 pr-3 border-r border-slate-800">
-            <div className="w-7 h-7 rounded-lg bg-gradient-to-br from-sky-400 to-indigo-500 flex items-center justify-center shadow-sm shadow-sky-500/25">
-              <Ruler className="w-4 h-4 text-slate-950" />
-            </div>
+            <img src="./favicon.svg" alt="CADView Logo" className="w-7 h-7 rounded-lg shadow-sm shadow-sky-500/20" />
             <div className="leading-none">
               <span className="font-bold text-sm tracking-tight text-white">CADView</span>
               <span className="block text-[9px] text-sky-400/90 font-medium tracking-wider uppercase">
@@ -1082,9 +1079,7 @@ export function App() {
           {!model && !loading && (
             <div className="absolute inset-0 flex items-center justify-center pointer-events-none p-4">
               <div className="pointer-events-auto max-w-lg w-full text-center p-8 rounded-2xl bg-slate-900/90 backdrop-blur-md border border-slate-800 shadow-2xl">
-                <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-sky-400/20 to-indigo-500/20 border border-sky-400/30 flex items-center justify-center mx-auto mb-4">
-                  <Sparkles className="w-7 h-7 text-sky-400" />
-                </div>
+                <img src="./favicon.svg" alt="CADView Logo" className="w-14 h-14 mx-auto mb-4 rounded-2xl shadow-lg shadow-sky-500/15" />
                 <h1 className="text-xl font-bold text-white tracking-tight mb-2">
                   CADView Studio
                 </h1>
